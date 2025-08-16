@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://b7mookqxf0s1y"]
+
+[ext_resource type="PackedScene" uid="uid://cpew2cq10m6wk" path="res://scenes/object/trees/small_tree.tscn" id="1_2xj1e"]
+[ext_resource type="Shader" uid="uid://ipvim3pbawc5" path="res://scenes/object/trees/trees_shake.gdshader" id="2_2xj1e"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qq8ww"]
+resource_local_to_scene = true
+shader = ExtResource("2_2xj1e")
+shader_parameter/shake_intensity = 0.0
+shader_parameter/shake_speed = 20.0
+
+[node name="LargeTree" instance=ExtResource("1_2xj1e")]
+material = SubResource("ShaderMaterial_qq8ww")
+region_rect = Rect2(16, 0, 32, 32)
+
+[node name="DamageComponent" parent="." index="2"]
+max_damage = 5
